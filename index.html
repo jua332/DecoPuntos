@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>EcoSinergia - Ecosistema de Datos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="material-icons-round">biotech</span>
+                    <span class="logo-text">EcoSinergia</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                    <span class="material-icons-round">menu</span>
+                </button>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" id="link-dash" class="nav-link active" onclick="navegar('dash'); cerrarMenuEnMovil()">
+                    <span class="material-icons-round">dashboard</span> 
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" id="link-scan" class="nav-link" onclick="navegar('scan'); cerrarMenuEnMovil()">
+                    <span class="material-icons-round">qr_code_scanner</span> 
+                    <span class="nav-text">Escáner IA</span>
+                </a>
+                <a href="#" id="link-map" class="nav-link" onclick="navegar('map-real'); cerrarMenuEnMovil()">
+                    <span class="material-icons-round">map</span> 
+                    <span class="nav-text">Centros Cercanos</span>
+                </a>
+                <a href="#" id="link-ana" class="nav-link" onclick="navegar('ana'); cerrarMenuEnMovil()">
+                    <span class="material-icons-round">analytics</span> 
+                    <span class="nav-text">Analíticas</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-lang" class="btn-outline" onclick="cambiarIdioma()">
+                    <span class="material-icons-round">translate</span>
+                    <span id="txt-lang-btn">Español</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div>
+                    <h1 id="txt-title">Ecosistema Digital</h1>
+                    <p id="txt-subtitle" class="subtitle">Puerto Peñasco, Sonora</p>
+                </div>
+                <div class="user-profile">
+                    <div class="profile-info">
+                        <span class="username">Admin</span>
+                        <span class="role">Nodo Terminal</span>
+                    </div>
+                    <div class="profile-avatar">S</div>
+                </div>
+            </header>
+
+            <div id="view-dash" class="content-view active">
+                <div class="dashboard-grid">
+                    <div class="glass-card widget-stats">
+                        <div class="card-header">
+                            <h3>Métricas Ambientales</h3>
+                            <span class="status-indicator live">Live</span>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <span class="stat-value" id="val-waste">0 kg</span>
+                                <span class="stat-label">Residuos Capturados</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="val-alerts">0</span>
+                                <span class="stat-label">Nodos de Alerta</span>
+                            </div>
+                        </div>
+                        <div class="progress-wrapper">
+                            <div class="progress-info">
+                                <span>Meta Semanal de Reciclaje</span>
+                                <span id="txt-progress">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-bar" id="bar-progress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="section-ana" class="glass-card widget-wallet">
+                        <div class="card-header">
+                            <h3>EcoCréditos</h3>
+                            <span class="material-icons-round icon-subtle">account_balance_wallet</span>
+                        </div>
+                        <div class="wallet-balance">
+                            <span class="currency">$</span>
+                            <span class="balance-value" id="eco-puntos">0.00</span>
+                        </div>
+                        <div class="wallet-footer">
+                            <span class="small-text">+ por cada reciclaje</span>
+                        </div>
+                    </div>
+
+                    <div id="section-scan" class="glass-card widget-scanner">
+                        <div class="card-header">
+                            <h3>Visión Artificial</h3>
+                            <span class="material-icons-round">qr_code_scanner</span>
+                        </div>
+                        <div class="scanner-viewport" id="scannerViewport">
+                            <div class="scanner-laser" id="laser"></div>
+                            <div class="viewport-overlay">
+                                <span class="material-icons-round">fit_screen</span>
+                                <p id="scan-status">Cámara Standby...</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="procesarEscaneoIA()">
+                            <span class="material-icons-round">play_arrow</span>
+                            Ejecutar Escaneo
+                        </button>
+                    </div>
+
+                    <div class="glass-card widget-log">
+                        <div class="card-header">
+                            <h3>Historial</h3>
+                            <button class="btn-text" onclick="lanzarAlerta()">
+                                <span class="material-icons-round">add_alert</span>
+                                Reportar
+                            </button>
+                        </div>
+                        <div class="log-container" id="log-list">
+                            <div class="log-item system">
+                                <span class="log-time">12:30</span>
+                                <span class="log-text">Sistemas listos.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-scan" class="content-view">
+                <div class="glass-card full-card">
+                    <div class="card-header">
+                        <h2>Escáner Inteligente</h2>
+                        <button class="btn-icon" onclick="navegar('dash')">
+                            <span class="material-icons-round">close</span>
+                        </button>
+                    </div>
+                    <div class="scanner-full">
+                        <div class="scanner-viewport-full" id="scannerFull">
+                            <div class="scanner-laser-full" id="laserFull"></div>
+                            <div class="viewport-overlay-full">
+                                <span class="material-icons-round">camera_alt</span>
+                                <p id="scan-status-full">Listo para escanear</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary btn-large" onclick="procesarEscaneoIAFull()">
+                            <span class="material-icons-round">qr_code_scanner</span>
+                            Escanear Material
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-map-real" class="content-view">
+                <div class="glass-card map-container-full">
+                    <div class="card-header">
+                        <h2>Centros de Reciclaje</h2>
+                        <button class="btn-icon" onclick="navegar('dash')">
+                            <span class="material-icons-round">arrow_back</span>
+                        </button>
+                    </div>
+                    
+                    <div class="map-layout">
+                        <div class="map-box">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d13963.308703138377!2d-113.5358535!3d31.317072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sreciclaje!5e0!3m2!1ses-419!2smx!4v1711394000000!5m2!1ses-419!2smx" 
+                                width="100%" height="300" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="map-sidebar">
+                            <div class="place-card">
+                                <strong>Soporte Ambiental Reciclados</strong>
+                                <p>Blvd. Josefa Ortiz de Domínguez #285</p>
+                                <span class="tag">Abierto</span>
+                            </div>
+                            <div class="place-card">
+                                <strong>Centro de Acopio Municipal</strong>
+                                <p>Belisario Domínguez & C. 10</p>
+                                <span class="tag">Punto Oficial</span>
+                            </div>
+                            <div class="place-card">
+                                <strong>Recicladora Cesar</strong>
+                                <p>12 de Octubre 296, La Termoelectrica</p>
+                                <span class="tag">Metales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-ana" class="content-view">
+                <div class="glass-card analytics-card">
+                    <div class="card-header">
+                        <h2>Analíticas Ambientales</h2>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="analytics-stat">
+                            <span class="analytics-value" id="ana-waste">0</span>
+                            <span class="analytics-label">kg Reciclados</span>
+                        </div>
+                        <div class="analytics-stat">
+                            <span class="analytics-value" id="ana-credits">0</span>
+                            <span class="analytics-label">EcoCréditos</span>
+                        </div>
+                        <div class="analytics-stat">
+                            <span class="analytics-value" id="ana-alerts">0</span>
+                            <span class="analytics-label">Alertas</span>
+                        </div>
+                        <div class="analytics-stat">
+                            <span class="analytics-value" id="ana-meta">0%</span>
+                            <span class="analytics-label">Meta</span>
+                        </div>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar" style="height: 65%"></div>
+                                <span>Lun</span>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height: 45%"></div>
+                                <span>Mar</span>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height: 80%"></div>
+                                <span>Mié</span>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height: 55%"></div>
+                                <span>Jue</span>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar" style="height: 70%"></div>
+                                <span>Vie</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
